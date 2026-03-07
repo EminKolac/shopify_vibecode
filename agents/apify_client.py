@@ -28,6 +28,23 @@ ACTORS = {
 def get_token():
     token = os.environ.get("APIFY_TOKEN")
     if not token:
+        # Fallback: read from .env file
+        env_path = os.path.join(os.path.dirname(__file__), "..", ".env")
+        if os.path.exists(env_path):
+            with open(env_path) as f:
+                for line in f:
+                    if line.startswith("APIFY_TOKEN="):
+                        token = line.split("=", 1)[1].strip()
+                        break
+    if not token:
+        # Fallback: read from config/settings.json
+        settings_path = os.path.join(os.path.dirname(__file__), "..", "config", "settings.json")
+        if os.path.exists(settings_path):
+            import json as _json
+            with open(settings_path) as f:
+                settings = _json.load(f)
+            token = settings.get("apify", {}).get("env", {}).get("APIFY_TOKEN")
+    if not token:
         raise RuntimeError(
             "APIFY_TOKEN not set. Get one at https://console.apify.com/sign-up"
         )

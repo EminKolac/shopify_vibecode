@@ -2,6 +2,9 @@
   "apify": {
     "base_url": "https://api.apify.com/v2",
     "mcp_server": "https://mcp.apify.com",
+    "env": {
+      "APIFY_TOKEN": "${APIFY_TOKEN}"
+    },
     "actors": {
       "facebook_ads": "apify/facebook-ads-scraper",
       "instagram_hashtag": "apify/instagram-hashtag-scraper",
