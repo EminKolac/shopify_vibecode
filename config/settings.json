@@ -1,0 +1,31 @@
+{
+  "apify": {
+    "base_url": "https://api.apify.com/v2",
+    "mcp_server": "https://mcp.apify.com",
+    "actors": {
+      "facebook_ads": "apify/facebook-ads-scraper",
+      "instagram_hashtag": "apify/instagram-hashtag-scraper",
+      "instagram_profile": "apify/instagram-profile-scraper",
+      "instagram_reel": "apify/instagram-reel-scraper",
+      "instagram_post": "apify/instagram-post-scraper",
+      "tiktok": "clockworks/free-tiktok-scraper",
+      "google_trends": "emastra/google-trends-scraper",
+      "similarweb": "curious_coder/similarweb-scraper",
+      "shopify_scraper": "dtrungtin/shopify-scraper",
+      "crunchbase": "tri_angle/crunchbase-scraper",
+      "web_scraper": "apify/web-scraper"
+    }
+  },
+  "research": {
+    "output_dir": "/workspace/research",
+    "scout_output": "/workspace/research/scout-findings.json",
+    "analyst_output": "/workspace/research/analyst-results.json",
+    "validator_output": "/workspace/research/FINAL-RANKED.json"
+  },
+  "budget": {
+    "estimated_min_usd": 3,
+    "estimated_max_usd": 10,
+    "free_tier_usd": 5,
+    "starter_plan_usd": 29
+  }
+}
